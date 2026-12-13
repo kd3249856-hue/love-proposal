@@ -3,449 +3,572 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>For Nicky ❤️ | From Prince</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Georgia,serif;
+  background:#10091d;color:white;
+  overflow-x:hidden;
 }
-
-body {
-    overflow: hidden;
-    font-family: Georgia, serif;
-    color: white;
+button{cursor:pointer;font-family:inherit}
+#intro{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:25px;
+  background:radial-gradient(circle,#48215f,#13091e 70%);
 }
-
-/* FIRST PAGE */
-
-#screen1 {
-    height: 100vh;
-    width: 100%;
-    background: radial-gradient(circle, #593477, #1c0c32);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
+.intro-card{max-width:600px}
+h1{font-size:clamp(35px,7vw,65px);color:#ffcfeb;margin:20px 0}
+p{line-height:1.8;color:#f4dcef}
+.ring{font-size:65px;animation:float 2s infinite}
+.btn{
+  border:0;padding:14px 28px;border-radius:30px;
+  font-size:17px;margin:15px 7px;
+  transition:.3s;
 }
+.yes{background:#ff70b5;color:white}
+.no{background:#eee;color:#52204e;position:relative}
+.btn:hover{transform:scale(1.08)}
+@keyframes float{50%{transform:translateY(-15px)}}
 
-.stars {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-    radial-gradient(white 1px, transparent 1.5px),
-    radial-gradient(#ffdc9b 1px, transparent 1.5px);
-    background-size: 70px 90px, 120px 140px;
-    animation: twinkle 3s infinite alternate;
+#app{display:none;min-height:100vh}
+header{
+  padding:17px 12px;text-align:center;
+  background:#1b1028;border-bottom:1px solid #70436b;
+  position:sticky;top:0;z-index:10;
 }
-
-@keyframes twinkle {
-    from { opacity: .3; }
-    to { opacity: 1; }
+header h2{color:#ffc5e7}
+nav{
+  display:flex;justify-content:center;gap:8px;
+  flex-wrap:wrap;margin-top:13px;
 }
-
-.top {
-    color: #ffcf83;
-    font-size: 19px;
-    font-style: italic;
-    margin-bottom: 25px;
-    z-index: 2;
+nav button{
+  background:#382044;color:white;border:1px solid #76517d;
+  padding:9px 13px;border-radius:22px;
 }
-
-.ring {
-    font-size: 105px;
-    margin-bottom: 20px;
-    animation: float 2s infinite ease-in-out;
-    filter: drop-shadow(0 0 20px #ffb8d9);
-    z-index: 2;
+nav button.active,nav button:hover{
+  background:#d94f9c;border-color:#ffacd9;
 }
-
-@keyframes float {
-    50% { transform: translateY(-15px); }
+.page{
+  display:none;min-height:85vh;
+  padding:45px 20px;text-align:center;
+  animation:appear .7s;
 }
-
-h1 {
-    font-size: clamp(36px, 9vw, 62px);
-    font-style: italic;
-    line-height: 1.2;
-    margin-bottom: 12px;
-    z-index: 2;
+.page.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
 }
-
-h1 span {
-    color: #ffcc62;
+.section-title{
+  color:#ffb7dc;font-size:clamp(30px,5vw,48px);
+  margin:20px 0;
 }
-
-.from {
-    color: #f7c8ed;
-    font-size: 18px;
-    margin-bottom: 30px;
-    z-index: 2;
+.card{
+  background:#271735;border:1px solid #684365;
+  border-radius:20px;padding:25px;
+  max-width:650px;margin:22px auto;
+  box-shadow:0 0 25px #d94f9c18;
 }
-
-button {
-    font-family: Georgia, serif;
-    cursor: pointer;
+.big{font-size:65px;margin:20px}
+.primary{
+  padding:13px 24px;background:#e958a3;color:white;
+  border:0;border-radius:30px;font-size:16px;margin:12px;
 }
-
-#yes {
-    border: none;
-    padding: 19px 75px;
-    border-radius: 50px;
-    background: linear-gradient(#ffe7a7, #ffbc40);
-    color: #603319;
-    font-size: 27px;
-    font-weight: bold;
-    box-shadow: 0 7px #ad7024, 0 0 25px #ffcf72;
-    z-index: 3;
+.primary:hover{background:#ff80bc}
+input{
+  padding:12px;border-radius:10px;border:1px solid #d58db9;
+  background:#fff;color:#222;margin:12px;max-width:100%;
 }
-
-#yes:active {
-    transform: scale(.95);
+textarea{
+  width:100%;max-width:450px;min-height:90px;
+  padding:12px;border-radius:10px;
 }
-
-#no {
-    background: transparent;
-    border: 2px solid #d7b4ef;
-    color: white;
-    padding: 13px 35px;
-    border-radius: 50px;
-    font-size: 18px;
-    font-style: italic;
-    margin-top: 28px;
-    z-index: 5;
+.rose-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;max-width:550px;margin:30px auto;
 }
-
-/* SECOND PAGE */
-
-#screen2 {
-    display: none;
-    height: 100vh;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: linear-gradient(
-        180deg,
-        #160b2b,
-        #46235f,
-        #934b83,
-        #e995a4
-    );
+.rose{
+  background:#321d3e;border-radius:15px;padding:20px;
+  font-size:43px;cursor:pointer;transition:.4s;
 }
-
-.second-stars {
-    position: absolute;
-    inset: 0;
-    background-image:
-    radial-gradient(white 1px, transparent 1.5px);
-    background-size: 45px 55px;
-    animation: twinkle 2s infinite alternate;
+.rose:hover{transform:scale(1.15) rotate(8deg)}
+.rose small{display:block;font-size:12px;color:#ffc9e5}
+.letter{
+  font-size:19px;line-height:2;color:#ffe1ef;
+  white-space:pre-line;
 }
-
-/* CENTER MESSAGE */
-
-.message {
-    position: relative;
-    z-index: 10;
-    padding: 20px;
-    animation: appear 2s ease;
+.dream{
+  background:linear-gradient(135deg,#43244f,#24142e);
+  padding:20px;border-radius:15px;margin:12px auto;
+  max-width:500px;border:1px solid #89547c;
 }
-
-.bigheart {
-    font-size: 95px;
-    animation: heartbeat 1.2s infinite;
-    filter: drop-shadow(0 0 25px #ff4e9b);
+.flower-field{
+  font-size:32px;line-height:2.2;
+  max-width:700px;margin:25px auto;
 }
-
-@keyframes heartbeat {
-    50% { transform: scale(1.2); }
+#effects{
+  position:fixed;inset:0;pointer-events:none;
+  overflow:hidden;z-index:20;
 }
-
-.message h2 {
-    font-size: clamp(35px, 8vw, 55px);
-    color: #ffe1a2;
-    font-style: italic;
-    margin: 18px 0;
+.particle{
+  position:absolute;bottom:-40px;
+  animation:rise 7s linear forwards;
 }
-
-.message p {
-    font-size: 18px;
-    line-height: 1.8;
-    color: #fff2fc;
+@keyframes rise{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
-
-.signature {
-    margin-top: 25px;
-    color: #ffe0a0;
-    font-size: 23px;
-    font-style: italic;
+footer{padding:25px;text-align:center;color:#bd94b5}
+.quiz-option{
+  display:block;width:100%;max-width:400px;
+  padding:14px;margin:10px auto;
+  border:1px solid #a85a91;border-radius:12px;
+  color:white;background:#382044;
 }
-
-/* FLOWERS */
-
-.flower {
-    position: absolute;
-    bottom: 0;
-    font-size: 40px;
-    transform-origin: bottom;
-    animation: bloom 3s ease-out forwards;
-    z-index: 4;
+.quiz-option:hover{background:#a43c79}
+#musicStatus{font-size:13px;color:#e8b5d7}
+@media(max-width:500px){
+  nav{gap:5px}
+  nav button{font-size:12px;padding:8px}
+  .rose-grid{gap:8px}
+  .rose{padding:12px}
 }
-
-@keyframes bloom {
-    0% {
-        opacity: 0;
-        transform: translateY(100px) scale(0);
-    }
-    60% {
-        opacity: 1;
-        transform: translateY(-20px) scale(1.3);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* BUTTERFLIES */
-
-.butterfly {
-    position: absolute;
-    font-size: 35px;
-    z-index: 6;
-    animation: fly 10s ease-in-out infinite;
-}
-
-@keyframes fly {
-    0% { transform: translate(0,0) rotate(0); }
-    25% { transform: translate(100px,-100px) rotate(20deg); }
-    50% { transform: translate(180px,40px) rotate(-20deg); }
-    75% { transform: translate(-60px,-120px) rotate(15deg); }
-    100% { transform: translate(0,0) rotate(0); }
-}
-
-/* HEARTS */
-
-.heart {
-    position: absolute;
-    bottom: -40px;
-    font-size: 25px;
-    z-index: 8;
-    pointer-events: none;
-    animation: rise 6s linear forwards;
-}
-
-@keyframes rise {
-    0% {
-        transform: translateY(0) rotate(0);
-        opacity: 0;
-    }
-    20% { opacity: 1; }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.ground {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 65px;
-    background: linear-gradient(#317147, #153d2b);
-    border-radius: 50% 50% 0 0;
-    z-index: 3;
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- FIRST SCREEN -->
+<div id="effects"></div>
 
-<div id="screen1">
+<!-- ORIGINAL PROPOSAL -->
+<section id="intro">
+ <div class="intro-card">
+  <div class="ring">💍</div>
+  <p>Something special is waiting for you...</p>
+  <h1>Nicky, Will You Be Mine?</h1>
+  <p>With love, Prince ❤️</p>
+  <button class="btn yes" onclick="accept()">YES 💍</button>
+  <button class="btn no" id="noBtn">NO 🙈</button>
+  <p style="margin-top:20px">Choose carefully! 😉</p>
+ </div>
+</section>
 
-    <div class="stars"></div>
+<!-- MAIN WEBSITE -->
+<div id="app">
 
-    <p class="top">✨ A little surprise for you ✨</p>
+<header>
+ <h2>❤️ Prince & Nicky ❤️</h2>
+ <nav>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('letter',this)">Love Letter</button>
+  <button onclick="showPage('garden',this)">Rose Garden</button>
+  <button onclick="showPage('countdown',this)">Countdown</button>
+  <button onclick="showPage('quiz',this)">Love Quiz</button>
+  <button onclick="showPage('dreams',this)">Future Dreams</button>
+  <button onclick="showPage('surprise',this)">Surprise</button>
+ </nav>
+</header>
 
-    <div class="ring">💍</div>
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="big">💖</div>
+ <h1 class="section-title">For You, Nicky!</h1>
+ <div class="card">
+  <h2>Welcome to Our Little World ✨</h2>
+  <p>
+   Some people make ordinary moments special.
+   And you are one of those people.
+   <br><br>
+   This little website is made with love,
+   just for you.
+  </p>
+  <div class="flower-field">🌹 🌸 🌷 🌺 🌹</div>
+  <h2>Forever Special ❤️</h2>
+  <p>From Prince</p>
+ </div>
+ <button class="primary" onclick="showPage('letter')">
+  Read Your Letter 💌
+ </button>
+</section>
 
-    <h1>
-        Nicky,<br>
-        <span>Will You Be Mine?</span>
-    </h1>
+<!-- LOVE LETTER -->
+<section class="page" id="letter">
+ <h1 class="section-title">A Secret Letter 💌</h1>
+ <div class="card">
+  <div class="big">💌</div>
+  <button class="primary" onclick="openLetter()">Open My Letter</button>
+  <div id="letterText" style="display:none">
+   <p class="letter">
+Dear Nicky ❤️,
 
-    <p class="from">With love, Prince ❤️</p>
+I don't know how to explain everything in words.
 
-    <button id="yes" onclick="openSurprise()">
-        YES 💍
-    </button>
+But I want you to know that you are special.
+Your smile can make an ordinary day beautiful.
 
-    <button id="no">
-        NO 🙈
-    </button>
+I made this little world because
+some feelings deserve something special.
 
+I hope this brings a smile to your face.
+
+With lots of love,
+Prince ❤️
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- ROSE GARDEN -->
+<section class="page" id="garden">
+ <h1 class="section-title">Our Virtual Rose Garden 🌹</h1>
+ <p>Tap the roses to make them bloom!</p>
+ <div class="rose-grid" id="roseGrid"></div>
+ <div class="card">
+  <h2>🌷 A Garden Full of Love</h2>
+  <p>Every flower has a little message for you.</p>
+ </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="page" id="countdown">
+ <h1 class="section-title">A Special Countdown ⏳</h1>
+ <div class="card">
+  <div class="big">❤️</div>
+  <p>Counting down to our special day...</p>
+  <div id="timer" style="font-size:27px;color:#ffb8df;margin:25px">
+   Loading...
+  </div>
+  <p id="dateMessage"></p>
+ </div>
+</section>
+
+<!-- LOVE QUIZ -->
+<section class="page" id="quiz">
+ <h1 class="section-title">How Well Do You Know Us? 💗</h1>
+ <div class="card">
+  <div id="quizArea">
+   <h2>Ready for a little challenge?</h2>
+   <button class="primary" onclick="startQuiz()">Start Quiz</button>
+  </div>
+ </div>
+</section>
+
+<!-- FUTURE DREAMS -->
+<section class="page" id="dreams">
+ <h1 class="section-title">Our Future Dreams ✨</h1>
+ <p>Little dreams and beautiful possibilities.</p>
+
+ <div class="dream">
+  <h2>🌍 Explore the World</h2>
+  <p>Discover beautiful places and make memories.</p>
+ </div>
+
+ <div class="dream">
+  <h2>🌅 Beautiful Sunsets</h2>
+  <p>Enjoy peaceful evenings and special moments.</p>
+ </div>
+
+ <div class="dream">
+  <h2>🎂 Celebrate Together</h2>
+  <p>Make every special day unforgettable.</p>
+ </div>
+
+ <div class="dream">
+  <h2>🏡 A Beautiful Future</h2>
+  <p>Keep supporting each other's dreams.</p>
+ </div>
+
+ <div class="dream">
+  <h2>❤️ Endless Memories</h2>
+  <p>Collect countless reasons to smile.</p>
+ </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="page" id="surprise">
+ <h1 class="section-title">One Last Surprise! 🎁</h1>
+ <div class="card">
+  <div class="big" id="gift">🎁</div>
+  <button class="primary" onclick="revealGift()">Open Your Surprise</button>
+  <div id="giftMessage" style="display:none">
+   <h1>❤️ NICKY ❤️</h1>
+   <p>
+    You are the star of this little universe.
+    <br><br>
+    Thank you for being special.
+    <br><br>
+    With love, Prince 💖
+   </p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ Made with ❤️ by Prince for Nicky
+ <br><br>
+ <button class="primary" onclick="toggleMusic()">🎵 Music On / Off</button>
+ <p id="musicStatus">Music is off</p>
+</footer>
 </div>
-
-
-<!-- SECOND SCREEN -->
-
-<div id="screen2">
-
-    <div class="second-stars"></div>
-
-    <div class="message">
-
-        <div class="bigheart">💖</div>
-
-        <h2>For You, Nicky!</h2>
-
-        <p>
-            You make this little world<br>
-            a little more beautiful. 🌸
-            <br><br>
-            This garden is made just for you.
-            <br>
-            Hope it brings you a smile! 💗
-        </p>
-
-        <div class="signature">
-            — Always wishing you happiness,<br>
-            Prince ❤️
-        </div>
-
-    </div>
-
-    <div class="ground"></div>
-
-</div>
-
 
 <script>
 
-// NO BUTTON ESCAPES
+// NO BUTTON ESCAPE
+const noBtn=document.getElementById("noBtn");
 
-const no = document.getElementById("no");
+function escapeButton(){
+ noBtn.style.position="fixed";
+ noBtn.style.left=Math.random()*65+"vw";
+ noBtn.style.top=Math.random()*75+"vh";
+}
+noBtn.addEventListener("mouseenter",escapeButton);
+noBtn.addEventListener("touchstart",function(e){
+ e.preventDefault();escapeButton();
+});
 
-function runAway() {
-
-    const maxX = window.innerWidth - no.offsetWidth - 10;
-    const maxY = window.innerHeight - no.offsetHeight - 10;
-
-    no.style.position = "fixed";
-
-    no.style.left =
-        Math.random() * Math.max(0, maxX) + "px";
-
-    no.style.top =
-        Math.random() * Math.max(0, maxY) + "px";
-
-    no.style.margin = "0";
+// YES BUTTON
+function accept(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("app").style.display="block";
+ showPage("home");
+ startEffects();
 }
 
-no.addEventListener("mouseenter", runAway);
+// NAVIGATION
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
 
-no.addEventListener("touchstart", function(e) {
-    e.preventDefault();
-    runAway();
-}, { passive: false });
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
+ if(btn)btn.classList.add("active");
+ else{
+  const b=[...document.querySelectorAll("nav button")]
+  .find(x=>x.getAttribute("onclick").includes("'"+id+"'"));
+  if(b)b.classList.add("active");
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 
+// LETTER
+function openLetter(){
+ document.getElementById("letterText").style.display="block";
+}
 
-// YES BUTTON OPENS GARDEN
+// ROSE GARDEN
+const roseGrid=document.getElementById("roseGrid");
+const roseMessages=[
+ "You are special ❤️",
+ "Keep smiling 😊",
+ "Sending you love 💗",
+ "A flower for you 🌸",
+ "Stay wonderful ✨",
+ "You deserve happiness 🌹",
+ "A little sunshine ☀️",
+ "A beautiful memory 💕",
+ "Made with love 💌"
+];
 
-function openSurprise() {
+roseMessages.forEach((message,i)=>{
+ const rose=document.createElement("div");
+ rose.className="rose";
+ rose.innerHTML="🌹<small>Tap me</small>";
+ rose.onclick=()=>{
+  rose.innerHTML="🌷<small>"+message+"</small>";
+  rose.style.background="#77335f";
+ };
+ roseGrid.appendChild(rose);
+});
 
-    document.getElementById("screen1").style.display = "none";
+// COUNTDOWN
+// CHANGE THIS DATE TO YOUR SPECIAL DATE
+const specialDate=new Date("2027-01-01T00:00:00");
 
-    const screen = document.getElementById("screen2");
+function updateTimer(){
+ const now=new Date();
+ const diff=specialDate-now;
+ const timer=document.getElementById("timer");
 
-    screen.style.display = "flex";
+ if(diff<=0){
+  timer.innerHTML="🎉 Your special day is here! ❤️";
+  document.getElementById("dateMessage").innerText=
+  "Sending you lots of happiness!";
+  return;
+ }
 
-    // FLOWERS BLOOM
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor(diff%86400000/3600000);
+ const mins=Math.floor(diff%3600000/60000);
+ const secs=Math.floor(diff%60000/1000);
 
-    const flowers = [
-        "🌸","🌷","🌹","🌻","🌺","💐"
-    ];
+ timer.innerHTML=
+ `${days} Days<br>${hours} Hours<br>${mins} Minutes<br>${secs} Seconds`;
+ document.getElementById("dateMessage").innerText=
+ specialDate.toDateString();
+}
+updateTimer();
+setInterval(updateTimer,1000);
 
-    for(let i = 0; i < 25; i++) {
+// INTERACTIVE QUIZ
+const questions=[
+ {
+  q:"What makes a day truly special?",
+  a:["A beautiful smile","A big party","A long vacation","A new gift"],
+  correct:0
+ },
+ {
+  q:"Which flower represents love?",
+  a:["Rose","Sunflower","Daisy","Tulip"],
+  correct:0
+ },
+ {
+  q:"What is the best way to make memories?",
+  a:["Sharing moments","Watching a clock","Counting stars","Doing nothing"],
+  correct:0
+ },
+ {
+  q:"What makes this website special?",
+  a:["Made with love","A shopping site","A news page","A game store"],
+  correct:0
+ }
+];
 
-        setTimeout(() => {
+let currentQuestion=0,score=0;
 
-            const flower = document.createElement("div");
+function startQuiz(){
+ currentQuestion=0;score=0;
+ nextQuestion();
+}
 
-            flower.className = "flower";
+function nextQuestion(){
+ const area=document.getElementById("quizArea");
 
-            flower.innerHTML =
-                flowers[Math.floor(Math.random() * flowers.length)];
+ if(currentQuestion>=questions.length){
+  area.innerHTML=`
+   <h2>Quiz Completed! 🎉</h2>
+   <div class="big">💖</div>
+   <h1>${score}/${questions.length}</h1>
+   <p>Thank you for playing!</p>
+   <button class="primary" onclick="startQuiz()">Play Again</button>
+  `;
+  return;
+ }
 
-            flower.style.left = Math.random() * 96 + "vw";
+ const q=questions[currentQuestion];
+ area.innerHTML=`
+  <p>Question ${currentQuestion+1} of ${questions.length}</p>
+  <h2 style="margin:20px">${q.q}</h2>
+  ${q.a.map((a,i)=>`
+   <button class="quiz-option" onclick="answer(${i})">${a}</button>
+  `).join("")}
+  <p id="feedback"></p>
+ `;
+}
 
-            screen.appendChild(flower);
+function answer(choice){
+ const q=questions[currentQuestion];
+ const feedback=document.getElementById("feedback");
+ document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);
 
-        }, i * 180);
-    }
+ if(choice===q.correct){
+  score++;
+  feedback.innerText="Correct! ❤️";
+ }else{
+  feedback.innerText="Nice try! 💗";
+ }
 
+ setTimeout(()=>{
+  currentQuestion++;
+  nextQuestion();
+ },1100);
+}
 
-    // BUTTERFLIES
+// GIFT
+function revealGift(){
+ document.getElementById("gift").innerHTML="💖";
+ document.getElementById("giftMessage").style.display="block";
+}
 
-    for(let i = 0; i < 4; i++) {
+// FLOATING EFFECTS
+function startEffects(){
+ setInterval(()=>{
+  const item=document.createElement("div");
+  item.className="particle";
+  item.innerHTML=["❤️","💕","✨","🌸","🦋","🌹"][
+   Math.floor(Math.random()*6)
+  ];
+  item.style.left=Math.random()*100+"vw";
+  item.style.fontSize=(15+Math.random()*20)+"px";
+  document.getElementById("effects").appendChild(item);
+  setTimeout(()=>item.remove(),7000);
+ },650);
+}
 
-        const butterfly = document.createElement("div");
+// BACKGROUND MUSIC
+// Creates a gentle original instrumental using Web Audio.
+let audioContext=null;
+let musicTimer=null;
+let musicOn=false;
+let musicGain=null;
+let noteIndex=0;
 
-        butterfly.className = "butterfly";
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
 
-        butterfly.innerHTML = "🦋";
+function playNote(){
+ if(!audioContext||!musicOn)return;
 
-        butterfly.style.left = (10 + i * 22) + "%";
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
 
-        butterfly.style.top = (15 + i * 13) + "%";
+ osc.type="sine";
+ osc.frequency.value=melody[noteIndex%melody.length];
+ noteIndex++;
 
-        butterfly.style.animationDelay = i + "s";
+ gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.055,audioContext.currentTime+.1);
+ gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+1.2);
 
-        screen.appendChild(butterfly);
-    }
+ osc.connect(gain);
+ gain.connect(musicGain);
 
+ osc.start();
+ osc.stop(audioContext.currentTime+1.3);
+}
 
-    // FLOATING HEARTS
+async function toggleMusic(){
+ const status=document.getElementById("musicStatus");
 
-    setInterval(() => {
+ if(!musicOn){
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)throw new Error("Audio unavailable");
 
-        const heart = document.createElement("div");
+   if(!audioContext){
+    audioContext=new AudioCtx();
+    musicGain=audioContext.createGain();
+    musicGain.gain.value=.5;
+    musicGain.connect(audioContext.destination);
+   }
 
-        heart.className = "heart";
-
-        const emojis = [
-            "💗","💖","💕","💜","❤️"
-        ];
-
-        heart.innerHTML =
-            emojis[Math.floor(Math.random() * emojis.length)];
-
-        heart.style.left = Math.random() * 100 + "vw";
-
-        screen.appendChild(heart);
-
-        setTimeout(() => {
-            heart.remove();
-        }, 6000);
-
-    }, 350);
-
+   await audioContext.resume();
+   musicOn=true;
+   playNote();
+   musicTimer=setInterval(playNote,700);
+   status.innerText="Original instrumental is playing 🎵";
+  }catch(e){
+   status.innerText="Music could not start in this browser.";
+  }
+ }else{
+  musicOn=false;
+  clearInterval(musicTimer);
+  if(audioContext)await audioContext.suspend();
+  status.innerText="Music is off";
+ }
 }
 
 </script>
-
 </body>
 </html>
