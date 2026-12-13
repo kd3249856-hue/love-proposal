@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Special Surprise 💜</title>
+
+<title>For Nicky ❤️ | From Prince</title>
 
 <style>
 * {
@@ -18,30 +19,52 @@ body {
     color: white;
 }
 
-/* FIRST SCREEN */
+/* FIRST PAGE */
 
 #screen1 {
     height: 100vh;
-    background: radial-gradient(circle, #58377e, #211039);
+    width: 100%;
+    background: radial-gradient(circle, #593477, #1c0c32);
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(white 1px, transparent 1.5px),
+    radial-gradient(#ffdc9b 1px, transparent 1.5px);
+    background-size: 70px 90px, 120px 140px;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .3; }
+    to { opacity: 1; }
 }
 
 .top {
-    color: #ffcf73;
+    color: #ffcf83;
+    font-size: 19px;
     font-style: italic;
-    font-size: 20px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    z-index: 2;
 }
 
 .ring {
-    font-size: 110px;
-    animation: float 2s infinite;
+    font-size: 105px;
     margin-bottom: 20px;
+    animation: float 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px #ffb8d9);
+    z-index: 2;
 }
 
 @keyframes float {
@@ -49,44 +72,58 @@ body {
 }
 
 h1 {
-    font-size: clamp(38px, 9vw, 62px);
+    font-size: clamp(36px, 9vw, 62px);
     font-style: italic;
-    margin-bottom: 30px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    z-index: 2;
 }
 
 h1 span {
-    color: #ffcb61;
+    color: #ffcc62;
+}
+
+.from {
+    color: #f7c8ed;
+    font-size: 18px;
+    margin-bottom: 30px;
+    z-index: 2;
 }
 
 button {
-    cursor: pointer;
     font-family: Georgia, serif;
+    cursor: pointer;
 }
 
 #yes {
-    padding: 20px 75px;
     border: none;
+    padding: 19px 75px;
     border-radius: 50px;
-    background: linear-gradient(#ffe6a5, #ffbd42);
-    color: #572b19;
+    background: linear-gradient(#ffe7a7, #ffbc40);
+    color: #603319;
     font-size: 27px;
     font-weight: bold;
-    box-shadow: 0 7px #b97822;
+    box-shadow: 0 7px #ad7024, 0 0 25px #ffcf72;
+    z-index: 3;
+}
+
+#yes:active {
+    transform: scale(.95);
 }
 
 #no {
-    margin-top: 30px;
-    padding: 14px 35px;
-    border: 2px solid #d6b7f2;
-    border-radius: 50px;
     background: transparent;
+    border: 2px solid #d7b4ef;
     color: white;
+    padding: 13px 35px;
+    border-radius: 50px;
     font-size: 18px;
     font-style: italic;
+    margin-top: 28px;
     z-index: 5;
 }
 
-/* SECOND SCREEN */
+/* SECOND PAGE */
 
 #screen2 {
     display: none;
@@ -96,64 +133,62 @@ button {
     overflow: hidden;
     justify-content: center;
     align-items: center;
+    text-align: center;
     background: linear-gradient(
         180deg,
-        #170c32,
-        #47245f,
-        #a34c83,
-        #ed9a9e
+        #160b2b,
+        #46235f,
+        #934b83,
+        #e995a4
     );
 }
 
-/* STARS */
-
-.stars {
+.second-stars {
     position: absolute;
     inset: 0;
     background-image:
     radial-gradient(white 1px, transparent 1.5px);
     background-size: 45px 55px;
-    animation: twinkle 3s infinite alternate;
+    animation: twinkle 2s infinite alternate;
 }
 
-@keyframes twinkle {
-    from { opacity: .3; }
-    to { opacity: 1; }
-}
+/* CENTER MESSAGE */
 
-/* GLOWING HEART */
-
-.center {
-    position: absolute;
-    z-index: 5;
-    top: 32%;
-    width: 100%;
-    text-align: center;
+.message {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
     animation: appear 2s ease;
 }
 
 .bigheart {
-    font-size: 100px;
+    font-size: 95px;
     animation: heartbeat 1.2s infinite;
-    filter: drop-shadow(0 0 25px #ff5b9e);
+    filter: drop-shadow(0 0 25px #ff4e9b);
 }
 
 @keyframes heartbeat {
-    0%,100% { transform: scale(1); }
     50% { transform: scale(1.2); }
 }
 
-.center h2 {
-    color: #ffe4ae;
-    font-size: clamp(30px, 8vw, 48px);
+.message h2 {
+    font-size: clamp(35px, 8vw, 55px);
+    color: #ffe1a2;
     font-style: italic;
-    margin-top: 15px;
+    margin: 18px 0;
 }
 
-.center p {
-    margin-top: 12px;
-    font-size: 17px;
-    color: white;
+.message p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #fff2fc;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #ffe0a0;
+    font-size: 23px;
+    font-style: italic;
 }
 
 /* FLOWERS */
@@ -161,20 +196,24 @@ button {
 .flower {
     position: absolute;
     bottom: 0;
-    font-size: 38px;
+    font-size: 40px;
     transform-origin: bottom;
-    animation: grow 3s ease-out forwards;
-    z-index: 3;
+    animation: bloom 3s ease-out forwards;
+    z-index: 4;
 }
 
-@keyframes grow {
-    from {
-        transform: scale(0) translateY(100px);
+@keyframes bloom {
+    0% {
         opacity: 0;
+        transform: translateY(100px) scale(0);
     }
-    to {
-        transform: scale(1) translateY(0);
+    60% {
         opacity: 1;
+        transform: translateY(-20px) scale(1.3);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
 
@@ -184,66 +223,48 @@ button {
     position: absolute;
     font-size: 35px;
     z-index: 6;
-    animation: fly 9s linear infinite;
+    animation: fly 10s ease-in-out infinite;
 }
 
 @keyframes fly {
-    0% {
-        transform: translate(0, 0) rotate(0deg);
-    }
-    25% {
-        transform: translate(100px, -100px) rotate(20deg);
-    }
-    50% {
-        transform: translate(180px, 40px) rotate(-20deg);
-    }
-    75% {
-        transform: translate(-50px, -150px) rotate(20deg);
-    }
-    100% {
-        transform: translate(0, 0) rotate(0deg);
-    }
+    0% { transform: translate(0,0) rotate(0); }
+    25% { transform: translate(100px,-100px) rotate(20deg); }
+    50% { transform: translate(180px,40px) rotate(-20deg); }
+    75% { transform: translate(-60px,-120px) rotate(15deg); }
+    100% { transform: translate(0,0) rotate(0); }
 }
 
-/* FLOATING HEARTS */
+/* HEARTS */
 
 .heart {
     position: absolute;
     bottom: -40px;
-    font-size: 24px;
-    animation: rise 6s linear forwards;
-    z-index: 4;
+    font-size: 25px;
+    z-index: 8;
     pointer-events: none;
+    animation: rise 6s linear forwards;
 }
 
 @keyframes rise {
-    to {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
-
-/* GARDEN GROUND */
 
 .ground {
     position: absolute;
     bottom: 0;
     width: 100%;
     height: 65px;
-    background: linear-gradient(#27633d, #153b2a);
+    background: linear-gradient(#317147, #153d2b);
     border-radius: 50% 50% 0 0;
-    z-index: 2;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    z-index: 3;
 }
 
 </style>
@@ -251,18 +272,22 @@ button {
 
 <body>
 
-<!-- FIRST INTERFACE -->
+<!-- FIRST SCREEN -->
 
 <div id="screen1">
 
-    <p class="top">✨ so, deep breath ✨</p>
+    <div class="stars"></div>
+
+    <p class="top">✨ A little surprise for you ✨</p>
 
     <div class="ring">💍</div>
 
     <h1>
-        Will you be mine,<br>
-        <span>forever?</span>
+        Nicky,<br>
+        <span>Will You Be Mine?</span>
     </h1>
+
+    <p class="from">With love, Prince ❤️</p>
 
     <button id="yes" onclick="openSurprise()">
         YES 💍
@@ -275,21 +300,32 @@ button {
 </div>
 
 
-<!-- SECOND INTERFACE -->
+<!-- SECOND SCREEN -->
 
 <div id="screen2">
 
-    <div class="stars"></div>
+    <div class="second-stars"></div>
 
-    <div class="center">
+    <div class="message">
+
         <div class="bigheart">💖</div>
 
-        <h2>You're Special!</h2>
+        <h2>For You, Nicky!</h2>
 
         <p>
-            A little garden of happiness,<br>
-            made just for this moment. 🌸
+            You make this little world<br>
+            a little more beautiful. 🌸
+            <br><br>
+            This garden is made just for you.
+            <br>
+            Hope it brings you a smile! 💗
         </p>
+
+        <div class="signature">
+            — Always wishing you happiness,<br>
+            Prince ❤️
+        </div>
+
     </div>
 
     <div class="ground"></div>
@@ -299,7 +335,7 @@ button {
 
 <script>
 
-// NO BUTTON RUNS AWAY
+// NO BUTTON ESCAPES
 
 const no = document.getElementById("no");
 
@@ -309,8 +345,13 @@ function runAway() {
     const maxY = window.innerHeight - no.offsetHeight - 10;
 
     no.style.position = "fixed";
-    no.style.left = Math.random() * Math.max(0,maxX) + "px";
-    no.style.top = Math.random() * Math.max(0,maxY) + "px";
+
+    no.style.left =
+        Math.random() * Math.max(0, maxX) + "px";
+
+    no.style.top =
+        Math.random() * Math.max(0, maxY) + "px";
+
     no.style.margin = "0";
 }
 
@@ -319,60 +360,62 @@ no.addEventListener("mouseenter", runAway);
 no.addEventListener("touchstart", function(e) {
     e.preventDefault();
     runAway();
-}, {passive:false});
+}, { passive: false });
 
 
-// OPEN SECOND SCREEN
+// YES BUTTON OPENS GARDEN
 
 function openSurprise() {
 
     document.getElementById("screen1").style.display = "none";
 
     const screen = document.getElementById("screen2");
+
     screen.style.display = "flex";
 
     // FLOWERS BLOOM
 
-    const flowers = ["🌸","🌷","🌹","🌻","🌺","💐"];
+    const flowers = [
+        "🌸","🌷","🌹","🌻","🌺","💐"
+    ];
 
-    for(let i=0; i<24; i++) {
+    for(let i = 0; i < 25; i++) {
 
         setTimeout(() => {
 
-            const f = document.createElement("div");
+            const flower = document.createElement("div");
 
-            f.className = "flower";
-            f.innerHTML = flowers[
-                Math.floor(Math.random()*flowers.length)
-            ];
+            flower.className = "flower";
 
-            f.style.left = Math.random()*95 + "vw";
-            f.style.animationDelay = Math.random() + "s";
+            flower.innerHTML =
+                flowers[Math.floor(Math.random() * flowers.length)];
 
-            screen.appendChild(f);
+            flower.style.left = Math.random() * 96 + "vw";
 
-        }, i*200);
+            screen.appendChild(flower);
+
+        }, i * 180);
     }
 
 
-    // BUTTERFLIES FLY
+    // BUTTERFLIES
 
-    const butterflies = ["🦋","🦋","🦋"];
-
-    butterflies.forEach((b,i) => {
+    for(let i = 0; i < 4; i++) {
 
         const butterfly = document.createElement("div");
 
         butterfly.className = "butterfly";
-        butterfly.innerHTML = b;
 
-        butterfly.style.left = (10+i*30) + "%";
-        butterfly.style.top = (15+i*12) + "%";
+        butterfly.innerHTML = "🦋";
+
+        butterfly.style.left = (10 + i * 22) + "%";
+
+        butterfly.style.top = (15 + i * 13) + "%";
+
         butterfly.style.animationDelay = i + "s";
 
         screen.appendChild(butterfly);
-
-    });
+    }
 
 
     // FLOATING HEARTS
@@ -383,19 +426,22 @@ function openSurprise() {
 
         heart.className = "heart";
 
-        const emojis = ["💗","💖","💕","💜","❤️"];
-
-        heart.innerHTML = emojis[
-            Math.floor(Math.random()*emojis.length)
+        const emojis = [
+            "💗","💖","💕","💜","❤️"
         ];
 
-        heart.style.left = Math.random()*100 + "vw";
+        heart.innerHTML =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
 
         screen.appendChild(heart);
 
-        setTimeout(() => heart.remove(),6000);
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
 
-    },350);
+    }, 350);
 
 }
 
