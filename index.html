@@ -4,163 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Nicky ❤️ | From Prince</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:Georgia,serif;
-  background:#10091d;color:white;
-  overflow-x:hidden;
-}
-button{cursor:pointer;font-family:inherit}
-#intro{
-  min-height:100vh;display:flex;align-items:center;
-  justify-content:center;text-align:center;padding:25px;
-  background:radial-gradient(circle,#48215f,#13091e 70%);
-}
-.intro-card{max-width:600px}
-h1{font-size:clamp(35px,7vw,65px);color:#ffcfeb;margin:20px 0}
-p{line-height:1.8;color:#f4dcef}
-.ring{font-size:65px;animation:float 2s infinite}
-.btn{
-  border:0;padding:14px 28px;border-radius:30px;
-  font-size:17px;margin:15px 7px;
-  transition:.3s;
-}
-.yes{background:#ff70b5;color:white}
-.no{background:#eee;color:#52204e;position:relative}
-.btn:hover{transform:scale(1.08)}
-@keyframes float{50%{transform:translateY(-15px)}}
-
+:root{--pink:#ff78b9;--light:#ffd6eb;--gold:#f5c978;--panel:#24142f}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;background:#0c0713;color:#fff;overflow-x:hidden}
+button{cursor:pointer;font:inherit}
+#effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}
+.particle{position:absolute;bottom:-45px;animation:rise 7s linear forwards;filter:drop-shadow(0 0 8px #ff8fc8)}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+#intro{min-height:100vh;display:grid;place-items:center;text-align:center;padding:25px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#54203f 0,#21102d 38%,#090611 78%)}
+#intro:before,#intro:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffb2d533;border-radius:50%;animation:orbit 18s linear infinite}
+#intro:after{width:600px;height:600px;animation-direction:reverse;border-color:#e9bd7733}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.intro-card{position:relative;z-index:2;max-width:700px;animation:introReveal 1.5s both}
+@keyframes introReveal{from{opacity:0;transform:translateY(45px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.intro-rose{font-size:clamp(65px,12vw,115px);display:inline-block;filter:drop-shadow(0 0 25px #ff4f9d);animation:roseFloat 3s ease-in-out infinite}
+@keyframes roseFloat{50%{transform:translateY(-15px) rotate(7deg)}}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-size:12px}
+h1{font-size:clamp(36px,7vw,68px);color:#ffe0ef;margin:20px 0;text-shadow:0 0 25px #ff70b5}
+p{line-height:1.8;color:#f5ddec}
+.btn,.primary{border:1px solid #ffc0df;background:linear-gradient(135deg,#ff5ca8,#a82d73);color:white;padding:14px 27px;border-radius:30px;margin:14px 7px;box-shadow:0 8px 25px #e53e8a44;transition:.25s;position:relative;overflow:hidden}
+.btn:hover,.primary:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 28px #ff65b5aa}
+.no{background:#eee;color:#572449;border:0}
 #app{display:none;min-height:100vh}
-header{
-  padding:17px 12px;text-align:center;
-  background:#1b1028;border-bottom:1px solid #70436b;
-  position:sticky;top:0;z-index:10;
-}
-header h2{color:#ffc5e7}
-nav{
-  display:flex;justify-content:center;gap:8px;
-  flex-wrap:wrap;margin-top:13px;
-}
-nav button{
-  background:#382044;color:white;border:1px solid #76517d;
-  padding:9px 13px;border-radius:22px;
-}
-nav button.active,nav button:hover{
-  background:#d94f9c;border-color:#ffacd9;
-}
-.page{
-  display:none;min-height:85vh;
-  padding:45px 20px;text-align:center;
-  animation:appear .7s;
-}
+header{padding:17px 12px;text-align:center;background:#160d20eF;border-bottom:1px solid #75435e;position:sticky;top:0;z-index:30;backdrop-filter:blur(15px)}
+header h2{color:#ffc5e7;text-shadow:0 0 15px #ff6eae}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
+nav button{background:#2d1a37;color:white;border:1px solid #76517d;padding:9px 13px;border-radius:22px;transition:.25s}
+nav button.active,nav button:hover{background:#d94f9c;border-color:#ffacd9;box-shadow:0 0 18px #f46bb477;transform:translateY(-2px)}
+.page{display:none;min-height:85vh;padding:45px 20px;text-align:center}
 .page.active{display:block}
-@keyframes appear{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.section-title{
-  color:#ffb7dc;font-size:clamp(30px,5vw,48px);
-  margin:20px 0;
-}
-.card{
-  background:#271735;border:1px solid #684365;
-  border-radius:20px;padding:25px;
-  max-width:650px;margin:22px auto;
-  box-shadow:0 0 25px #d94f9c18;
-}
+.page[data-effect="home"].active{animation:homeIn .8s both}
+.page[data-effect="letter"].active{animation:letterIn .9s both}
+.page[data-effect="garden"].active{animation:gardenIn 1s both}
+.page[data-effect="countdown"].active{animation:zoomIn .7s both}
+.page[data-effect="quiz"].active{animation:slideIn .8s both}
+.page[data-effect="dreams"].active{animation:fadeIn 1.1s both}
+.page[data-effect="surprise"].active{animation:popIn .9s both}
+@keyframes homeIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+@keyframes letterIn{from{opacity:0;transform:translateX(-35px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes gardenIn{from{opacity:0;transform:scale(.88) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(45px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{0%{opacity:0;transform:scale(.7)}75%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+.section-title{color:#ffb7dc;font-size:clamp(30px,5vw,48px);margin:20px 0;text-shadow:0 0 20px #ec5ca566}
+.card{background:linear-gradient(145deg,#2b1838,#1b1027);border:1px solid #754767;border-radius:22px;padding:25px;max-width:700px;margin:22px auto;box-shadow:0 15px 45px #0006,0 0 25px #d94f9c18}
 .big{font-size:65px;margin:20px}
-.primary{
-  padding:13px 24px;background:#e958a3;color:white;
-  border:0;border-radius:30px;font-size:16px;margin:12px;
-}
-.primary:hover{background:#ff80bc}
-input{
-  padding:12px;border-radius:10px;border:1px solid #d58db9;
-  background:#fff;color:#222;margin:12px;max-width:100%;
-}
-textarea{
-  width:100%;max-width:450px;min-height:90px;
-  padding:12px;border-radius:10px;
-}
-.rose-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:15px;max-width:550px;margin:30px auto;
-}
-.rose{
-  background:#321d3e;border-radius:15px;padding:20px;
-  font-size:43px;cursor:pointer;transition:.4s;
-}
-.rose:hover{transform:scale(1.15) rotate(8deg)}
-.rose small{display:block;font-size:12px;color:#ffc9e5}
-.letter{
-  font-size:19px;line-height:2;color:#ffe1ef;
-  white-space:pre-line;
-}
-.dream{
-  background:linear-gradient(135deg,#43244f,#24142e);
-  padding:20px;border-radius:15px;margin:12px auto;
-  max-width:500px;border:1px solid #89547c;
-}
-.flower-field{
-  font-size:32px;line-height:2.2;
-  max-width:700px;margin:25px auto;
-}
-#effects{
-  position:fixed;inset:0;pointer-events:none;
-  overflow:hidden;z-index:20;
-}
-.particle{
-  position:absolute;bottom:-40px;
-  animation:rise 7s linear forwards;
-}
-@keyframes rise{
-  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
+.primary{padding:13px 24px;font-size:16px}
+input{padding:12px;border-radius:10px;border:1px solid #d58db9;background:#fff;color:#222;margin:12px;max-width:100%}
+.rose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:650px;margin:35px auto;perspective:900px}
+.rose{min-height:145px;background:radial-gradient(circle at 50% 25%,#713252,#25152f 70%);border:1px solid #a85d83;border-radius:18px;padding:18px;font-size:52px;cursor:pointer;transition:.5s;transform-style:preserve-3d;box-shadow:0 12px 25px #0005}
+.rose:hover{transform:rotateY(18deg) rotateX(10deg) translateY(-8px);box-shadow:0 0 28px #fa69a888}
+.rose.bloom{animation:bloom .65s}
+@keyframes bloom{50%{transform:scale(1.18) rotateY(180deg);filter:drop-shadow(0 0 18px #ff6cae)}}
+.rose small{display:block;font-size:12px;color:#ffc9e5;margin-top:8px}
+.letter{font-size:18px;line-height:2;color:#ffe1ef;white-space:pre-line;text-align:left}
+.letter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;max-width:850px;margin:25px auto}
+.envelope{background:linear-gradient(145deg,#46223f,#24142e);border:1px solid #c27ba4;border-radius:16px;padding:22px;transition:.3s}
+.envelope:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 0 25px #ed68a855}
+.envelope .emoji{font-size:43px}
+.letter-content{display:none;text-align:left;margin-top:15px;padding:15px;background:#160d20;border-radius:12px;white-space:pre-line;line-height:1.8;color:#ffe2f0}
+.dream{background:linear-gradient(135deg,#43244f,#24142e);padding:20px;border-radius:15px;margin:12px auto;max-width:500px;border:1px solid #89547c;transition:.35s}
+.dream:hover{transform:translateX(8px);border-color:#ff9acb}
+.flower-field{font-size:32px;line-height:2.2;max-width:700px;margin:25px auto}
+#timer{font-size:27px;color:#ffb8df;margin:25px}
+.quiz-option{display:block;width:100%;max-width:400px;padding:14px;margin:10px auto;border:1px solid #a85a91;border-radius:12px;color:white;background:#382044;transition:.2s}
+.quiz-option:hover{background:#a43c79;transform:scale(1.02)}
 footer{padding:25px;text-align:center;color:#bd94b5}
-.quiz-option{
-  display:block;width:100%;max-width:400px;
-  padding:14px;margin:10px auto;
-  border:1px solid #a85a91;border-radius:12px;
-  color:white;background:#382044;
-}
-.quiz-option:hover{background:#a43c79}
-#musicStatus{font-size:13px;color:#e8b5d7}
-@media(max-width:500px){
-  nav{gap:5px}
-  nav button{font-size:12px;padding:8px}
-  .rose-grid{gap:8px}
-  .rose{padding:12px}
-}
+.music-panel{position:fixed;right:14px;bottom:14px;z-index:40;background:#21132cdd;border:1px solid #bd6e9b;border-radius:18px;padding:12px;backdrop-filter:blur(10px);box-shadow:0 8px 30px #0007;max-width:calc(100vw - 28px)}
+.music-panel button{background:#d94f9c;color:white;border:0;border-radius:20px;padding:9px 14px}
+.music-panel small{display:block;color:#f4cde3;margin-top:6px}
+#songFile{display:none}
+.ring{font-size:55px;animation:ringFloat 2.5s ease-in-out infinite}
+@keyframes ringFloat{50%{transform:translateY(-12px) rotate(8deg)}}
+#giftMessage{animation:popIn .8s}
+#clickFlash{position:fixed;pointer-events:none;width:15px;height:15px;border-radius:50%;background:#ffacd9;z-index:200;transform:translate(-50%,-50%);animation:clickPop .55s forwards}
+@keyframes clickPop{to{width:90px;height:90px;opacity:0}}
+@media(max-width:550px){nav{gap:5px}nav button{font-size:11px;padding:8px}.rose-grid{gap:8px}.rose{padding:12px;min-height:115px;font-size:42px}.page{padding:30px 14px}.music-panel{right:8px;bottom:8px}}
 </style>
 </head>
-
 <body>
-
 <div id="effects"></div>
 
-<!-- ORIGINAL PROPOSAL -->
 <section id="intro">
  <div class="intro-card">
-  <div class="ring">💍</div>
-  <p>Something special is waiting for you...</p>
+  <div class="eyebrow">A little world made with love</div>
+  <div class="intro-rose">🌹</div>
+  <p>Something beautiful is waiting for you...</p>
   <h1>Nicky, Will You Be Mine?</h1>
-  <p>With love, Prince ❤️</p>
-  <button class="btn yes" onclick="accept()">YES 💍</button>
+  <p>Every rose has a story. This one begins with you.</p>
+  <p style="color:#f5c978;margin-top:8px">With love, Prince ❤️</p>
+  <button class="btn" onclick="accept()">ENTER OUR WORLD ✨</button>
   <button class="btn no" id="noBtn">NO 🙈</button>
-  <p style="margin-top:20px">Choose carefully! 😉</p>
  </div>
 </section>
 
-<!-- MAIN WEBSITE -->
 <div id="app">
-
 <header>
- <h2>❤️ Prince & Nicky ❤️</h2>
+ <h2>🌹 Prince & Nicky 🌹</h2>
  <nav>
   <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('letter',this)">Love Letter</button>
+  <button onclick="showPage('letter',this)">Love Letters</button>
   <button onclick="showPage('garden',this)">Rose Garden</button>
   <button onclick="showPage('countdown',this)">Countdown</button>
   <button onclick="showPage('quiz',this)">Love Quiz</button>
@@ -169,406 +115,173 @@ footer{padding:25px;text-align:center;color:#bd94b5}
  </nav>
 </header>
 
-<!-- HOME -->
-<section class="page active" id="home">
- <div class="big">💖</div>
- <h1 class="section-title">For You, Nicky!</h1>
+<section class="page active" id="home" data-effect="home">
+ <div class="big">💖</div><h1 class="section-title">For You, Nicky!</h1>
  <div class="card">
   <h2>Welcome to Our Little World ✨</h2>
-  <p>
-   Some people make ordinary moments special.
-   And you are one of those people.
-   <br><br>
-   This little website is made with love,
-   just for you.
-  </p>
+  <p>Some people make ordinary moments special. And you are one of those people.<br><br>This little website is made with love, just for you.</p>
   <div class="flower-field">🌹 🌸 🌷 🌺 🌹</div>
-  <h2>Forever Special ❤️</h2>
-  <p>From Prince</p>
+  <h2>Forever Special ❤️</h2><p>From Prince</p>
  </div>
- <button class="primary" onclick="showPage('letter')">
-  Read Your Letter 💌
- </button>
+ <button class="primary" onclick="showPage('letter')">Read Your Letters 💌</button>
 </section>
 
-<!-- LOVE LETTER -->
-<section class="page" id="letter">
- <h1 class="section-title">A Secret Letter 💌</h1>
- <div class="card">
-  <div class="big">💌</div>
-  <button class="primary" onclick="openLetter()">Open My Letter</button>
-  <div id="letterText" style="display:none">
-   <p class="letter">
-Dear Nicky ❤️,
-
-I don't know how to explain everything in words.
-
-But I want you to know that you are special.
-Your smile can make an ordinary day beautiful.
-
-I made this little world because
-some feelings deserve something special.
-
-I hope this brings a smile to your face.
-
-With lots of love,
-Prince ❤️
-   </p>
-  </div>
+<section class="page" id="letter" data-effect="letter">
+ <h1 class="section-title">Four Little Secrets 💌</h1>
+ <p>Choose an envelope to discover its message.</p>
+ <div class="letter-list">
+  <div class="envelope"><div class="emoji">💌</div><h2>For Your Smile</h2><button class="primary" onclick="openSecret(0)">Open letter</button><div class="letter-content" id="secret0">Dear Nicky ❤️,\n\nYour smile can make an ordinary moment feel special. I hope you always find reasons to smile and never forget how wonderful you are.\n\nWith love,\nPrince 🌹</div></div>
+  <div class="envelope"><div class="emoji">🌹</div><h2>A Little Thank You</h2><button class="primary" onclick="openSecret(1)">Open letter</button><div class="letter-content" id="secret1">Dear Nicky,\n\nThank you for being a lovely part of this little story. Some people bring warmth into everyday moments, and you are one of them.\n\nAlways wishing you happiness,\nPrince ❤️</div></div>
+  <div class="envelope"><div class="emoji">✨</div><h2>My Wish for You</h2><button class="primary" onclick="openSecret(2)">Open letter</button><div class="letter-content" id="secret2">Dear Nicky,\n\nMay your days be full of confidence, laughter, new adventures and beautiful opportunities. Keep believing in yourself and your dreams.\n\nFrom Prince 💗</div></div>
+  <div class="envelope"><div class="emoji">🎀</div><h2>One Last Secret</h2><button class="primary" onclick="openSecret(3)">Open letter</button><div class="letter-content" id="secret3">Dear Nicky,\n\nI made this little website to give you a surprise. Every page, every rose and every tiny detail was added to make this moment memorable.\n\nWith lots of love,\nPrince 💌</div></div>
  </div>
 </section>
 
-<!-- ROSE GARDEN -->
-<section class="page" id="garden">
- <h1 class="section-title">Our Virtual Rose Garden 🌹</h1>
- <p>Tap the roses to make them bloom!</p>
+<section class="page" id="garden" data-effect="garden">
+ <h1 class="section-title">The 3D Rose Garden 🌹</h1>
+ <p>Tap a rose. Let every bloom reveal a little message.</p>
  <div class="rose-grid" id="roseGrid"></div>
- <div class="card">
-  <h2>🌷 A Garden Full of Love</h2>
-  <p>Every flower has a little message for you.</p>
- </div>
+ <div class="card"><h2>🌷 A Garden Full of Love</h2><p>Every flower has a little message for you.</p></div>
 </section>
 
-<!-- COUNTDOWN -->
-<section class="page" id="countdown">
+<section class="page" id="countdown" data-effect="countdown">
  <h1 class="section-title">A Special Countdown ⏳</h1>
- <div class="card">
-  <div class="big">❤️</div>
-  <p>Counting down to our special day...</p>
-  <div id="timer" style="font-size:27px;color:#ffb8df;margin:25px">
-   Loading...
-  </div>
-  <p id="dateMessage"></p>
- </div>
+ <div class="card"><div class="big">❤️</div><p>Counting down to our special day...</p><div id="timer">Loading...</div><p id="dateMessage"></p></div>
 </section>
 
-<!-- LOVE QUIZ -->
-<section class="page" id="quiz">
+<section class="page" id="quiz" data-effect="quiz">
  <h1 class="section-title">How Well Do You Know Us? 💗</h1>
- <div class="card">
-  <div id="quizArea">
-   <h2>Ready for a little challenge?</h2>
-   <button class="primary" onclick="startQuiz()">Start Quiz</button>
-  </div>
- </div>
+ <div class="card"><div id="quizArea"><h2>Ready for a little challenge?</h2><button class="primary" onclick="startQuiz()">Start Quiz</button></div></div>
 </section>
 
-<!-- FUTURE DREAMS -->
-<section class="page" id="dreams">
- <h1 class="section-title">Our Future Dreams ✨</h1>
- <p>Little dreams and beautiful possibilities.</p>
-
- <div class="dream">
-  <h2>🌍 Explore the World</h2>
-  <p>Discover beautiful places and make memories.</p>
- </div>
-
- <div class="dream">
-  <h2>🌅 Beautiful Sunsets</h2>
-  <p>Enjoy peaceful evenings and special moments.</p>
- </div>
-
- <div class="dream">
-  <h2>🎂 Celebrate Together</h2>
-  <p>Make every special day unforgettable.</p>
- </div>
-
- <div class="dream">
-  <h2>🏡 A Beautiful Future</h2>
-  <p>Keep supporting each other's dreams.</p>
- </div>
-
- <div class="dream">
-  <h2>❤️ Endless Memories</h2>
-  <p>Collect countless reasons to smile.</p>
- </div>
+<section class="page" id="dreams" data-effect="dreams">
+ <h1 class="section-title">Our Future Dreams ✨</h1><p>Little dreams and beautiful possibilities.</p>
+ <div class="dream"><h2>🌍 Explore the World</h2><p>Discover beautiful places and make memories.</p></div>
+ <div class="dream"><h2>🌅 Beautiful Sunsets</h2><p>Enjoy peaceful evenings and special moments.</p></div>
+ <div class="dream"><h2>🎂 Celebrate Together</h2><p>Make every special day unforgettable.</p></div>
+ <div class="dream"><h2>🏡 A Beautiful Future</h2><p>Keep supporting each other's dreams.</p></div>
+ <div class="dream"><h2>❤️ Endless Memories</h2><p>Collect countless reasons to smile.</p></div>
 </section>
 
-<!-- FINAL SURPRISE -->
-<section class="page" id="surprise">
+<section class="page" id="surprise" data-effect="surprise">
  <h1 class="section-title">One Last Surprise! 🎁</h1>
- <div class="card">
-  <div class="big" id="gift">🎁</div>
-  <button class="primary" onclick="revealGift()">Open Your Surprise</button>
-  <div id="giftMessage" style="display:none">
-   <h1>❤️ NICKY ❤️</h1>
-   <p>
-    You are the star of this little universe.
-    <br><br>
-    Thank you for being special.
-    <br><br>
-    With love, Prince 💖
-   </p>
-  </div>
- </div>
+ <div class="card"><div class="big" id="gift">🎁</div><button class="primary" onclick="revealGift()">Open Your Surprise</button>
+ <div id="giftMessage" style="display:none"><h1>❤️ NICKY ❤️</h1><p>You are the star of this little universe.<br><br>Thank you for being special.<br><br>With love, Prince 💖</p><div class="big">🌹💗🌹</div></div></div>
 </section>
+<footer>Made with ❤️ by Prince for Nicky</footer>
+</div>
 
-<footer>
- Made with ❤️ by Prince for Nicky
- <br><br>
- <button class="primary" onclick="toggleMusic()">🎵 Music On / Off</button>
- <p id="musicStatus">Music is off</p>
-</footer>
+<div class="music-panel">
+ <button onclick="toggleMusic()" id="musicButton">▶ Play Music</button>
+ <button onclick="document.getElementById('songFile').click()">＋ Add song</button>
+ <input type="file" id="songFile" accept="audio/*">
+ <small id="musicStatus">Choose your own romantic MP3</small>
+ <audio id="romanticAudio" loop></audio>
 </div>
 
 <script>
-
-// NO BUTTON ESCAPE
 const noBtn=document.getElementById("noBtn");
-
-function escapeButton(){
- noBtn.style.position="fixed";
- noBtn.style.left=Math.random()*65+"vw";
- noBtn.style.top=Math.random()*75+"vh";
-}
+function escapeButton(){noBtn.style.position="fixed";noBtn.style.left=Math.random()*65+"vw";noBtn.style.top=Math.random()*75+"vh"}
 noBtn.addEventListener("mouseenter",escapeButton);
-noBtn.addEventListener("touchstart",function(e){
- e.preventDefault();escapeButton();
-});
+noBtn.addEventListener("touchstart",e=>{e.preventDefault();escapeButton()});
 
-// YES BUTTON
 function accept(){
  document.getElementById("intro").style.display="none";
  document.getElementById("app").style.display="block";
- showPage("home");
- startEffects();
+ showPage("home");startEffects();
 }
-
-// NAVIGATION
 function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
- document.getElementById(id).classList.add("active");
-
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.remove("active");
- });
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
- else{
-  const b=[...document.querySelectorAll("nav button")]
-  .find(x=>x.getAttribute("onclick").includes("'"+id+"'"));
-  if(b)b.classList.add("active");
- }
+ else{const b=[...document.querySelectorAll("nav button")].find(x=>x.getAttribute("onclick").includes("'"+id+"'"));if(b)b.classList.add("active")}
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-// LETTER
-function openLetter(){
- document.getElementById("letterText").style.display="block";
+function openSecret(i){
+ const el=document.getElementById("secret"+i);
+ el.style.display=el.style.display==="block"?"none":"block";
+ if(el.style.display==="block")burstHearts();
 }
-
-// ROSE GARDEN
 const roseGrid=document.getElementById("roseGrid");
-const roseMessages=[
- "You are special ❤️",
- "Keep smiling 😊",
- "Sending you love 💗",
- "A flower for you 🌸",
- "Stay wonderful ✨",
- "You deserve happiness 🌹",
- "A little sunshine ☀️",
- "A beautiful memory 💕",
- "Made with love 💌"
-];
-
+const roseMessages=["You are special ❤️","Keep smiling 😊","Sending you love 💗","A flower for you 🌸","Stay wonderful ✨","You deserve happiness 🌹","A little sunshine ☀️","A beautiful memory 💕","Made with love 💌"];
 roseMessages.forEach((message,i)=>{
- const rose=document.createElement("div");
- rose.className="rose";
- rose.innerHTML="🌹<small>Tap me</small>";
- rose.onclick=()=>{
-  rose.innerHTML="🌷<small>"+message+"</small>";
-  rose.style.background="#77335f";
- };
+ const rose=document.createElement("div");rose.className="rose";rose.innerHTML="🌹<small>Tap to bloom</small>";
+ rose.onclick=()=>{rose.classList.remove("bloom");void rose.offsetWidth;rose.classList.add("bloom");rose.innerHTML="🌷<small>"+message+"</small>";rose.style.background="radial-gradient(circle,#a33e70,#32152f)";burstHearts()};
  roseGrid.appendChild(rose);
 });
 
-// COUNTDOWN
-// CHANGE THIS DATE TO YOUR SPECIAL DATE
 const specialDate=new Date("2027-01-01T00:00:00");
-
 function updateTimer(){
- const now=new Date();
- const diff=specialDate-now;
- const timer=document.getElementById("timer");
-
- if(diff<=0){
-  timer.innerHTML="🎉 Your special day is here! ❤️";
-  document.getElementById("dateMessage").innerText=
-  "Sending you lots of happiness!";
-  return;
- }
-
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const mins=Math.floor(diff%3600000/60000);
- const secs=Math.floor(diff%60000/1000);
-
- timer.innerHTML=
- `${days} Days<br>${hours} Hours<br>${mins} Minutes<br>${secs} Seconds`;
- document.getElementById("dateMessage").innerText=
- specialDate.toDateString();
+ const diff=specialDate-new Date(),timer=document.getElementById("timer");
+ if(diff<=0){timer.innerHTML="🎉 Your special day is here! ❤️";document.getElementById("dateMessage").innerText="Sending you lots of happiness!";return}
+ const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
+ timer.innerHTML=`${days} Days<br>${hours} Hours<br>${mins} Minutes<br>${secs} Seconds`;
+ document.getElementById("dateMessage").innerText=specialDate.toDateString();
 }
-updateTimer();
-setInterval(updateTimer,1000);
+updateTimer();setInterval(updateTimer,1000);
 
-// INTERACTIVE QUIZ
 const questions=[
- {
-  q:"What makes a day truly special?",
-  a:["A beautiful smile","A big party","A long vacation","A new gift"],
-  correct:0
- },
- {
-  q:"Which flower represents love?",
-  a:["Rose","Sunflower","Daisy","Tulip"],
-  correct:0
- },
- {
-  q:"What is the best way to make memories?",
-  a:["Sharing moments","Watching a clock","Counting stars","Doing nothing"],
-  correct:0
- },
- {
-  q:"What makes this website special?",
-  a:["Made with love","A shopping site","A news page","A game store"],
-  correct:0
- }
+ {q:"What makes a day truly special?",a:["A beautiful smile","A big party","A long vacation","A new gift"],correct:0},
+ {q:"Which flower represents love?",a:["Rose","Sunflower","Daisy","Tulip"],correct:0},
+ {q:"What is the best way to make memories?",a:["Sharing moments","Watching a clock","Counting stars","Doing nothing"],correct:0},
+ {q:"What makes this website special?",a:["Made with love","A shopping site","A news page","A game store"],correct:0}
 ];
-
 let currentQuestion=0,score=0;
-
-function startQuiz(){
- currentQuestion=0;score=0;
- nextQuestion();
-}
-
+function startQuiz(){currentQuestion=0;score=0;nextQuestion()}
 function nextQuestion(){
  const area=document.getElementById("quizArea");
-
- if(currentQuestion>=questions.length){
-  area.innerHTML=`
-   <h2>Quiz Completed! 🎉</h2>
-   <div class="big">💖</div>
-   <h1>${score}/${questions.length}</h1>
-   <p>Thank you for playing!</p>
-   <button class="primary" onclick="startQuiz()">Play Again</button>
-  `;
-  return;
- }
-
+ if(currentQuestion>=questions.length){area.innerHTML=`<h2>Quiz Completed! 🎉</h2><div class="big">💖</div><h1>${score}/${questions.length}</h1><p>Thank you for playing!</p><button class="primary" onclick="startQuiz()">Play Again</button>`;return}
  const q=questions[currentQuestion];
- area.innerHTML=`
-  <p>Question ${currentQuestion+1} of ${questions.length}</p>
-  <h2 style="margin:20px">${q.q}</h2>
-  ${q.a.map((a,i)=>`
-   <button class="quiz-option" onclick="answer(${i})">${a}</button>
-  `).join("")}
-  <p id="feedback"></p>
- `;
+ area.innerHTML=`<p>Question ${currentQuestion+1} of ${questions.length}</p><h2 style="margin:20px">${q.q}</h2>${q.a.map((a,i)=>`<button class="quiz-option" onclick="answer(${i})">${a}</button>`).join("")}<p id="feedback"></p>`;
 }
-
 function answer(choice){
- const q=questions[currentQuestion];
- const feedback=document.getElementById("feedback");
+ const q=questions[currentQuestion],feedback=document.getElementById("feedback");
  document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);
-
- if(choice===q.correct){
-  score++;
-  feedback.innerText="Correct! ❤️";
- }else{
-  feedback.innerText="Nice try! 💗";
- }
-
- setTimeout(()=>{
-  currentQuestion++;
-  nextQuestion();
- },1100);
+ if(choice===q.correct){score++;feedback.innerText="Correct! ❤️"}else feedback.innerText="Nice try! 💗";
+ setTimeout(()=>{currentQuestion++;nextQuestion()},1100);
 }
+function revealGift(){document.getElementById("gift").innerHTML="💖";document.getElementById("giftMessage").style.display="block";burstHearts()}
 
-// GIFT
-function revealGift(){
- document.getElementById("gift").innerHTML="💖";
- document.getElementById("giftMessage").style.display="block";
-}
-
-// FLOATING EFFECTS
+let effectStarted=false;
 function startEffects(){
+ if(effectStarted)return;effectStarted=true;
  setInterval(()=>{
-  const item=document.createElement("div");
-  item.className="particle";
-  item.innerHTML=["❤️","💕","✨","🌸","🦋","🌹"][
-   Math.floor(Math.random()*6)
-  ];
-  item.style.left=Math.random()*100+"vw";
-  item.style.fontSize=(15+Math.random()*20)+"px";
-  document.getElementById("effects").appendChild(item);
-  setTimeout(()=>item.remove(),7000);
+  const item=document.createElement("div");item.className="particle";
+  item.innerHTML=["❤️","💕","✨","🌸","🦋","🌹"][Math.floor(Math.random()*6)];
+  item.style.left=Math.random()*100+"vw";item.style.fontSize=(15+Math.random()*20)+"px";
+  document.getElementById("effects").appendChild(item);setTimeout(()=>item.remove(),7000);
  },650);
 }
-
-// BACKGROUND MUSIC
-// Creates a gentle original instrumental using Web Audio.
-let audioContext=null;
-let musicTimer=null;
-let musicOn=false;
-let musicGain=null;
-let noteIndex=0;
-
-const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
-
-function playNote(){
- if(!audioContext||!musicOn)return;
-
- const osc=audioContext.createOscillator();
- const gain=audioContext.createGain();
-
- osc.type="sine";
- osc.frequency.value=melody[noteIndex%melody.length];
- noteIndex++;
-
- gain.gain.setValueAtTime(.0001,audioContext.currentTime);
- gain.gain.exponentialRampToValueAtTime(.055,audioContext.currentTime+.1);
- gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+1.2);
-
- osc.connect(gain);
- gain.connect(musicGain);
-
- osc.start();
- osc.stop(audioContext.currentTime+1.3);
+function burstHearts(){
+ for(let i=0;i<7;i++){const item=document.createElement("div");item.className="particle";item.innerText="💗";item.style.left=(35+Math.random()*30)+"vw";item.style.animationDuration=(2+Math.random()*2)+"s";item.style.fontSize="24px";document.getElementById("effects").appendChild(item);setTimeout(()=>item.remove(),4500)}
 }
 
-async function toggleMusic(){
- const status=document.getElementById("musicStatus");
-
- if(!musicOn){
-  try{
-   const AudioCtx=window.AudioContext||window.webkitAudioContext;
-   if(!AudioCtx)throw new Error("Audio unavailable");
-
-   if(!audioContext){
-    audioContext=new AudioCtx();
-    musicGain=audioContext.createGain();
-    musicGain.gain.value=.5;
-    musicGain.connect(audioContext.destination);
-   }
-
-   await audioContext.resume();
-   musicOn=true;
-   playNote();
-   musicTimer=setInterval(playNote,700);
-   status.innerText="Original instrumental is playing 🎵";
-  }catch(e){
-   status.innerText="Music could not start in this browser.";
-  }
- }else{
-  musicOn=false;
-  clearInterval(musicTimer);
-  if(audioContext)await audioContext.suspend();
-  status.innerText="Music is off";
+// Click ripple / sparkle effect
+document.addEventListener("click",e=>{
+ if(e.target.closest("button,.rose,.envelope")){
+  const flash=document.createElement("div");flash.id="clickFlash";flash.style.left=e.clientX+"px";flash.style.top=e.clientY+"px";
+  document.body.appendChild(flash);setTimeout(()=>flash.remove(),600);
  }
-}
+});
 
+// Music: choose an MP3 you have permission to use. Browsers require a user tap to start audio.
+const audio=document.getElementById("romanticAudio"),songFile=document.getElementById("songFile");
+const musicButton=document.getElementById("musicButton"),musicStatus=document.getElementById("musicStatus");
+songFile.addEventListener("change",()=>{
+ const file=songFile.files[0];if(!file)return;
+ if(audio.src.startsWith("blob:"))URL.revokeObjectURL(audio.src);
+ audio.src=URL.createObjectURL(file);audio.load();
+ musicStatus.textContent="Selected: "+file.name+" — tap Play Music";
+ musicButton.textContent="▶ Play Music";
+});
+async function toggleMusic(){
+ if(!audio.src){musicStatus.textContent="First tap “Add song” and choose an MP3 file.";songFile.click();return}
+ try{
+  if(audio.paused){await audio.play();musicButton.textContent="Ⅱ Pause Music";musicStatus.textContent="Your song is playing 🎵"}
+  else{audio.pause();musicButton.textContent="▶ Play Music";musicStatus.textContent="Music paused"}
+ }catch(e){musicStatus.textContent="Could not play this audio file. Try another MP3."}
+}
 </script>
 </body>
 </html>
