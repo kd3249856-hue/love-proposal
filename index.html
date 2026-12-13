@@ -62,10 +62,10 @@ input{padding:12px;border-radius:10px;border:1px solid #d58db9;background:#fff;c
 .rose small{display:block;font-size:12px;color:#ffc9e5;margin-top:8px}
 .letter{font-size:18px;line-height:2;color:#ffe1ef;white-space:pre-line;text-align:left}
 .letter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;max-width:850px;margin:25px auto}
-.envelope{background:linear-gradient(145deg,#46223f,#24142e);border:1px solid #c27ba4;border-radius:16px;padding:22px;transition:.3s}
+.envelope{background:linear-gradient(145deg,#3a203f,#21132d);border:1px solid #c27ba4;border-radius:18px;padding:24px 20px;transition:.35s;box-shadow:0 12px 30px #0004,inset 0 0 24px #f58cbd0c;position:relative;overflow:hidden}.envelope:before{content:"";position:absolute;inset:7px;border:1px solid #f4bad522;border-radius:13px;pointer-events:none}
 .envelope:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 0 25px #ed68a855}
 .envelope .emoji{font-size:43px}
-.letter-content{display:none;text-align:left;margin-top:15px;padding:15px;background:#160d20;border-radius:12px;white-space:pre-line;line-height:1.8;color:#ffe2f0}
+.letter-content{display:none;text-align:left;margin-top:18px;padding:22px 20px;background:linear-gradient(145deg,#38213f,#1b1028);border:1px solid #d58bb4;border-radius:15px;white-space:pre-line;line-height:2;color:#ffe7f2;font-size:16px;box-shadow:inset 0 0 25px #ff9acb12,0 8px 25px #09040d88;position:relative}.letter-content:before{content:"✦  A little note from Prince  ✦";display:block;text-align:center;color:#f5c978;font-size:11px;letter-spacing:2px;margin-bottom:15px}.letter-content:after{content:"♥";display:block;text-align:center;color:#ff8cbd;font-size:20px;margin-top:12px}
 .dream{background:linear-gradient(135deg,#43244f,#24142e);padding:20px;border-radius:15px;margin:12px auto;max-width:500px;border:1px solid #89547c;transition:.35s}
 .dream:hover{transform:translateX(8px);border-color:#ff9acb}
 .flower-field{font-size:32px;line-height:2.2;max-width:700px;margin:25px auto}
@@ -130,10 +130,29 @@ footer{padding:25px;text-align:center;color:#bd94b5}
  <h1 class="section-title">Four Little Secrets 💌</h1>
  <p>Choose an envelope to discover its message.</p>
  <div class="letter-list">
-  <div class="envelope"><div class="emoji">💌</div><h2>For Your Smile</h2><button class="primary" onclick="openSecret(0)">Open letter</button><div class="letter-content" id="secret0">Dear Nicky ❤️,\n\nYour smile can make an ordinary moment feel special. I hope you always find reasons to smile and never forget how wonderful you are.\n\nWith love,\nPrince 🌹</div></div>
-  <div class="envelope"><div class="emoji">🌹</div><h2>A Little Thank You</h2><button class="primary" onclick="openSecret(1)">Open letter</button><div class="letter-content" id="secret1">Dear Nicky,\n\nThank you for being a lovely part of this little story. Some people bring warmth into everyday moments, and you are one of them.\n\nAlways wishing you happiness,\nPrince ❤️</div></div>
-  <div class="envelope"><div class="emoji">✨</div><h2>My Wish for You</h2><button class="primary" onclick="openSecret(2)">Open letter</button><div class="letter-content" id="secret2">Dear Nicky,\n\nMay your days be full of confidence, laughter, new adventures and beautiful opportunities. Keep believing in yourself and your dreams.\n\nFrom Prince 💗</div></div>
-  <div class="envelope"><div class="emoji">🎀</div><h2>One Last Secret</h2><button class="primary" onclick="openSecret(3)">Open letter</button><div class="letter-content" id="secret3">Dear Nicky,\n\nI made this little website to give you a surprise. Every page, every rose and every tiny detail was added to make this moment memorable.\n\nWith lots of love,\nPrince 💌</div></div>
+  <div class="envelope"><div class="emoji">💌</div><h2>For Your Smile</h2><button class="primary" onclick="openSecret(0)">Open letter</button><div class="letter-content" id="secret0">Dear Nicky ❤️,
+
+Your smile can make an ordinary moment feel special. I hope you always find reasons to smile and never forget how wonderful you are.
+
+With love,
+Prince 🌹</div></div>
+  <div class="envelope"><div class="emoji">🌹</div><h2>A Little Thank You</h2><button class="primary" onclick="openSecret(1)">Open letter</button><div class="letter-content" id="secret1">Dear Nicky,
+
+Thank you for being a lovely part of this little story. Some people bring warmth into everyday moments, and you are one of them.
+
+Always wishing you happiness,
+Prince ❤️</div></div>
+  <div class="envelope"><div class="emoji">✨</div><h2>My Wish for You</h2><button class="primary" onclick="openSecret(2)">Open letter</button><div class="letter-content" id="secret2">Dear Nicky,
+
+May your days be full of confidence, laughter, new adventures and beautiful opportunities. Keep believing in yourself and your dreams.
+
+From Prince 💗</div></div>
+  <div class="envelope"><div class="emoji">🎀</div><h2>One Last Secret</h2><button class="primary" onclick="openSecret(3)">Open letter</button><div class="letter-content" id="secret3">Dear Nicky,
+
+I made this little website to give you a surprise. Every page, every rose and every tiny detail was added to make this moment memorable.
+
+With lots of love,
+Prince 💌</div></div>
  </div>
 </section>
 
@@ -172,11 +191,8 @@ footer{padding:25px;text-align:center;color:#bd94b5}
 </div>
 
 <div class="music-panel">
- <button onclick="toggleMusic()" id="musicButton">▶ Play Music</button>
- <button onclick="document.getElementById('songFile').click()">＋ Add song</button>
- <input type="file" id="songFile" accept="audio/*">
- <small id="musicStatus">Choose your own romantic MP3</small>
- <audio id="romanticAudio" loop></audio>
+ <button onclick="toggleMusic()" id="musicButton" aria-label="Mute or unmute background music">♫ Music On</button>
+ <small id="musicStatus">A little melody for this moment ❤️</small>
 </div>
 
 <script>
@@ -188,7 +204,7 @@ noBtn.addEventListener("touchstart",e=>{e.preventDefault();escapeButton()});
 function accept(){
  document.getElementById("intro").style.display="none";
  document.getElementById("app").style.display="block";
- showPage("home");startEffects();
+ showPage("home");startEffects();startMusic();
 }
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -265,22 +281,54 @@ document.addEventListener("click",e=>{
  }
 });
 
-// Music: choose an MP3 you have permission to use. Browsers require a user tap to start audio.
-const audio=document.getElementById("romanticAudio"),songFile=document.getElementById("songFile");
-const musicButton=document.getElementById("musicButton"),musicStatus=document.getElementById("musicStatus");
-songFile.addEventListener("change",()=>{
- const file=songFile.files[0];if(!file)return;
- if(audio.src.startsWith("blob:"))URL.revokeObjectURL(audio.src);
- audio.src=URL.createObjectURL(file);audio.load();
- musicStatus.textContent="Selected: "+file.name+" — tap Play Music";
- musicButton.textContent="▶ Play Music";
-});
-async function toggleMusic(){
- if(!audio.src){musicStatus.textContent="First tap “Add song” and choose an MP3 file.";songFile.click();return}
+// Built-in original romantic instrumental. Starts after the visitor presses ENTER,
+// because browsers block sound autoplay before a user interaction.
+let musicContext=null,musicMaster=null,musicTimer=null,musicStep=0,musicEnabled=true;
+const notes=[261.63,329.63,392.00,493.88,440.00,392.00,329.63,293.66,349.23,440.00,523.25,440.00];
+function softNote(freq,when,duration,volume,type="sine"){
+ const osc=musicContext.createOscillator(),gain=musicContext.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(.0001,when);
+ gain.gain.exponentialRampToValueAtTime(volume,when+.18);
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(gain);gain.connect(musicMaster);osc.start(when);osc.stop(when+duration+.05);
+}
+function playMusicStep(){
+ if(!musicContext||!musicEnabled)return;
+ const now=musicContext.currentTime,idx=musicStep%notes.length;
+ softNote(notes[idx],now,1.25,.045,"sine");
+ if(musicStep%4===0){
+  const chords=[[130.81,164.81,196.00],[110.00,138.59,164.81],[146.83,174.61,220.00]];
+  const chord=chords[Math.floor(musicStep/4)%chords.length];
+  chord.forEach((f,i)=>softNote(f,now,2.2,.012,"triangle"));
+ }
+ musicStep++;
+}
+async function startMusic(){
  try{
-  if(audio.paused){await audio.play();musicButton.textContent="Ⅱ Pause Music";musicStatus.textContent="Your song is playing 🎵"}
-  else{audio.pause();musicButton.textContent="▶ Play Music";musicStatus.textContent="Music paused"}
- }catch(e){musicStatus.textContent="Could not play this audio file. Try another MP3."}
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!musicContext){
+   musicContext=new AudioCtx();musicMaster=musicContext.createGain();
+   musicMaster.gain.value=.55;musicMaster.connect(musicContext.destination);
+  }
+  await musicContext.resume();
+  if(!musicTimer){playMusicStep();musicTimer=setInterval(playMusicStep,650)}
+  musicEnabled=true;
+  document.getElementById("musicButton").textContent="♫ Music On";
+  document.getElementById("musicStatus").textContent="A little melody for this moment ❤️";
+ }catch(e){
+  document.getElementById("musicStatus").textContent="Tap Music On to start the melody.";
+ }
+}
+async function toggleMusic(){
+ if(!musicContext||musicContext.state==="suspended"){
+  await startMusic();return;
+ }
+ musicEnabled=!musicEnabled;
+ musicMaster.gain.setTargetAtTime(musicEnabled?.55:.0001,musicContext.currentTime,.15);
+ document.getElementById("musicButton").textContent=musicEnabled?"♫ Music On":"♫ Music Off";
+ document.getElementById("musicStatus").textContent=musicEnabled?"A little melody for this moment ❤️":"Music paused";
 }
 </script>
 </body>
